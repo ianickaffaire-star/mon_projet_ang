@@ -1,0 +1,12 @@
+<div class="container" *ngIf="!loading && article">
+  <h1>{{ article.title }}</h1>
+  <p>{{ article.desc }}</p>
+  <p><em>Auteur : {{ article.author }}</em></p>
+
+  <img *ngIf="article.imgPath" [src]="article.imgPath" width="400" alt="{{ article.title }}">
+
+  <br><br>
+  <button (click)="goBack()">⬅ Retour</button>
+</div>
+
+<div *ngIf="loading">Chargement...</div>

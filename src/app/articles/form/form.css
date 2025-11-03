@@ -1,0 +1,16 @@
+.uk-container {
+  max-width: 600px;
+}
+
+.uk-form-label {
+  font-weight: 600;
+}
+
+.uk-input, .uk-textarea {
+  border-radius: 8px;
+}
+
+img {
+  margin-top: 10px;
+  border-radius: 10px;
+}

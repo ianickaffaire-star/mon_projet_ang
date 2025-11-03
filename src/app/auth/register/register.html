@@ -1,0 +1,25 @@
+<h2>Inscription</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>Nom complet</label>
+  <input type="text" formControlName="name" placeholder="Jean Dupont" />
+
+  <label>Email</label>
+  <input type="email" formControlName="email" placeholder="exemple@mail.com" />
+
+  <label>Mot de passe</label>
+  <input type="password" formControlName="password" placeholder="********" />
+
+  <label>Confirmer le mot de passe</label>
+  <input type="password" formControlName="confirmPassword" placeholder="********" />
+
+  <div *ngIf="passwordMismatch" style="color:red;">
+    ⚠️ Les mots de passe ne correspondent pas.
+  </div>
+
+  <button type="submit">S’inscrire</button>
+</form>
+
+<p>
+  <a routerLink="/login">Déjà un compte ? Se connecter</a>
+</p>

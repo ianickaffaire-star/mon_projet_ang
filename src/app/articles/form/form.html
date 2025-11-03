@@ -1,0 +1,92 @@
+<div class="uk-container uk-margin-top">
+  <h1 class="uk-heading-line">
+    <span>{{ isEdit ? 'Modifier un article' : 'Ajouter un nouvel article' }}</span>
+  </h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="uk-form-stacked uk-margin-large-top">
+
+    <!-- Champ Titre -->
+    <div class="uk-margin">
+      <label class="uk-form-label" for="title">Titre</label>
+      <div class="uk-form-controls">
+        <input
+          id="title"
+          class="uk-input"
+          type="text"
+          formControlName="title"
+          placeholder="Saisis le titre de l’article"
+          required
+        >
+      </div>
+    </div>
+
+    <!-- Champ Description -->
+    <div class="uk-margin">
+      <label class="uk-form-label" for="desc">Description</label>
+      <div class="uk-form-controls">
+        <textarea
+          id="desc"
+          class="uk-textarea"
+          rows="5"
+          formControlName="desc"
+          placeholder="Décris le contenu de l’article"
+          required
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Champ Auteur -->
+    <div class="uk-margin">
+      <label class="uk-form-label" for="author">Auteur</label>
+      <div class="uk-form-controls">
+        <input
+          id="author"
+          class="uk-input"
+          type="text"
+          formControlName="author"
+          placeholder="Nom de l’auteur"
+          required
+        >
+      </div>
+    </div>
+
+    <!-- Champ Image -->
+    <div class="uk-margin">
+      <label class="uk-form-label" for="imgPath">Image (URL)</label>
+      <div class="uk-form-controls">
+        <input
+          id="imgPath"
+          class="uk-input"
+          type="text"
+          formControlName="imgPath"
+          placeholder="https://exemple.com/image.jpg"
+        >
+      </div>
+    </div>
+
+    <!-- Aperçu image -->
+    <div class="uk-margin" *ngIf="form.value.imgPath">
+      <p class="uk-text-meta">Aperçu :</p>
+      <img [src]="form.value.imgPath" alt="Aperçu" class="uk-border-rounded" width="300">
+    </div>
+
+    <!-- Boutons -->
+    <div class="uk-margin-top uk-flex uk-flex-between">
+      <button
+        type="submit"
+        class="uk-button uk-button-primary"
+        [disabled]="form.invalid"
+      >
+        {{ isEdit ? '💾 Enregistrer' : '➕ Ajouter' }}
+      </button>
+
+      <button
+        type="button"
+        class="uk-button uk-button-default"
+        (click)="cancel()"
+      >
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

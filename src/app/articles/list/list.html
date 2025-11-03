@@ -1,0 +1,29 @@
+<div class="uk-container uk-margin-top">
+  <h1 class="uk-heading-line"><span>Liste des articles</span></h1>
+
+  <button class="uk-button uk-button-primary uk-margin-small-bottom" (click)="goToAdd()">➕ Ajouter un article</button>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <div *ngIf="!loading && articles.length === 0">
+    <p>Aucun article trouvé.</p>
+  </div>
+
+  <div *ngIf="!loading && articles.length > 0" class="uk-grid-small uk-child-width-1-3@m" uk-grid>
+    <div *ngFor="let article of articles">
+      <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+        <h3 class="uk-card-title">{{ article.title }}</h3>
+        <p>{{ article.desc }}</p>
+        <p><em>Par {{ article.author }}</em></p>
+
+        <img *ngIf="article.imgPath" [src]="article.imgPath" class="uk-border-rounded uk-margin-small-top" width="250" alt="{{ article.title }}">
+
+        <div class="uk-margin-top">
+          <button class="uk-button uk-button-default uk-margin-small-right" (click)="view(article.id)">👁 Voir</button>
+          <button class="uk-button uk-button-secondary uk-margin-small-right" (click)="edit(article.id)">✏ Modifier</button>
+          <button class="uk-button uk-button-danger" (click)="remove(article.id)">🗑 Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
